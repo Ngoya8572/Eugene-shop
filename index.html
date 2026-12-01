@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eugene's Fizz & Crisp | Soda, Water, Chips & Gas Refill</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #f9f7f3;
+      color: #2c3e4e;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0b3b5c 0%, #1e5a7a 100%);
+      color: white;
+      padding: 1.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo i {
+      font-size: 2.2rem;
+      color: #ffd166;
+    }
+
+    .logo span small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      display: block;
+      letter-spacing: 2px;
+      color: #ffd166;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.2s ease;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav a:hover {
+      color: #ffd166;
+      border-bottom-color: #ffd166;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1581006852262-e4307cf6283a?q=80&w=1770&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      color: white;
+      animation: fadeUp 0.9s ease;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      font-weight: 600;
+      text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #ffb347;
+      color: #1e3b4a;
+      padding: 0.9rem 2.4rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #ffa01b;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Section Titles */
+    .section-title {
+      text-align: center;
+      font-size: 2.6rem;
+      margin: 3rem 0 1.5rem;
+      color: #0b3b5c;
+      position: relative;
+      font-weight: 700;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 90px;
+      height: 5px;
+      background: #ffb347;
+      border-radius: 10px;
+      margin: 0.7rem auto 0;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 1rem 2rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.07);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      padding-bottom: 1.8rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+
+    .product-card h3 {
+      font-size: 1.8rem;
+      margin: 1rem 0 0.4rem;
+      color: #0b3b5c;
+      font-weight: 700;
+    }
+
+    .product-card p {
+      color: #566b7c;
+      padding: 0 1.2rem;
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+      flex-grow: 1;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #e67e22;
+      margin-bottom: 1rem;
+    }
+
+    .price-tag i {
+      font-size: 1.1rem;
+      margin-right: 5px;
+    }
+
+    .card-btn {
+      background: #0b3b5c;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: fit-content;
+      margin: 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-btn:hover {
+      background: #1e5a7a;
+    }
+
+    .card-btn i {
+      font-size: 0.9rem;
+    }
+
+    /* Gas Refill Highlight Section */
+    .gas-section {
+      background: linear-gradient(120deg, #d4eaf7 0%, #f0f9ff 100%);
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+    }
+
+    .gas-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+    }
+
+    .gas-image {
+      flex: 1 1 320px;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .gas-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .gas-text {
+      flex: 1 1 400px;
+    }
+
+    .gas-text h2 {
+      font-size: 2.8rem;
+      color: #0b3b5c;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gas-text h2 i {
+      color: #e67e22;
+      font-size: 2.6rem;
+    }
+
+    .gas-text p {
+      font-size: 1.2rem;
+      color: #254e63;
+      margin-bottom: 1.4rem;
+    }
+
+    .gas-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.8rem;
+      margin: 1.8rem 0;
+    }
+
+    .gas-features span {
+      background: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #0b3b5c;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+
+    .gas-features i {
+      color: #ffb347;
+    }
+
+    .gas-btn {
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
+    }
+
+    .gas-btn:hover {
+      background: #d35400;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(230, 126, 34, 0.4);
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto 3rem;
+    }
+
+    .gallery-item {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+      aspect-ratio: 1 / 1;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* About */
+    .about-section {
+      background: linear-gradient(145deg, #eef5f9 0%, #ffffff 100%);
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto 2rem;
+      border-radius: 40px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    }
+
+    .about-text {
+      flex: 1 1 300px;
+      padding: 1rem;
+    }
+
+    .about-text h2 {
+      font-size: 2.4rem;
+      color: #0b3b5c;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      font-size: 1.15rem;
+      color: #3e5668;
+      margin-bottom: 1rem;
+    }
+
+    .about-text i {
+      color: #ffb347;
+      margin-right: 8px;
+    }
+
+    .about-img {
+      flex: 1 1 300px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0b2b3f;
+      color: #cddbe5;
+      padding: 2.5rem 2rem 1.5rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .footer-logo i {
+      color: #ffd166;
+      margin-right: 8px;
+    }
+
+    .footer p {
+      font-size: 1rem;
+    }
+
+    .social-icons a {
+      color: #cddbe5;
+      margin: 0 10px;
+      font-size: 1.6rem;
+      transition: color 0.2s;
+    }
+
+    .social-icons a:hover {
+      color: #ffb347;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      color: white;
+      border-radius: 50px;
+      padding: 0.8rem 1.3rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+      text-decoration: none;
+      z-index: 999;
+      transition: all 0.3s;
+      border: none;
+    }
+
+    .whatsapp-float:hover {
+      background: #1da851;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 680px) {
+      .header {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+      }
+
+      .nav a {
+        margin: 0 0.8rem;
+        font-size: 0.95rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .logo {
+        font-size: 1.6rem;
+      }
+
+      .gas-text h2 {
+        font-size: 2rem;
+      }
+
+      .gas-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-bottle-water"></i>
+      <span>Eugene's Fizz & Crisp <small>KENYA</small></span>
+    </div>
+    <div class="nav">
+      <a href="#">Home</a>
+      <a href="#drinks">Soda & Water</a>
+      <a href="#chips">Chips</a>
+      <a href="#gas">Gas Refill</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Karibu! Refresh. Crunch. Refill.</h1>
+      <p>Cold sodas, fresh hot chips, bottled water and affordable LPG gas refills.</p>
+      <a href="#drinks" class="btn"><i class="fas fa-shopping-basket"></i> Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Products and Kenya retail price list -->
+  <h2 class="section-title" id="drinks">Sodas & Bottled Water</h2>
+  <p style="text-align:center;padding:0 1rem;color:#566b7c;">Everyday shop prices in Kenya. Prices are in Kenya shillings (KSh).</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <img class="product-img" src="images/cocola.webp" alt="Coca-Cola soda">
+      <h3>Coca-Cola</h3><p>Chilled original Coke.</p>
+      <div class="price-tag">350ml — KSh 50</div><div class="price-tag">500ml — KSh 80</div><div class="price-tag">1L — KSh 120</div><div class="price-tag">2L — KSh 200</div>
+      <button class="card-btn" onclick="orderProduct('Coca-Cola')"><i class="fas fa-cart-plus"></i> Order</button>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="images/fantaorange.webp" alt="Fanta Orange soda">
+      <h3>Fanta Orange</h3><p>Orange-flavoured fizzy drink.</p>
+      <div class="price-tag">350ml — KSh 50</div><div class="price-tag">500ml — KSh 80</div><div class="price-tag">1L — KSh 120</div><div class="price-tag">2L — KSh 200</div>
+      <button class="card-btn" onclick="orderProduct('Fanta Orange')"><i class="fas fa-cart-plus"></i> Order</button>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="images/black.webp" alt="Fanta Blackcurrant soda">
+      <h3>Fanta Blackcurrant</h3><p>Fruity blackcurrant soft drink.</p>
+      <div class="price-tag">350ml — KSh 50</div><div class="price-tag">500ml — KSh 80</div><div class="price-tag">1.25L — KSh 140</div><div class="price-tag">2L — KSh 200</div>
+      <button class="card-btn" onclick="orderProduct('Fanta Blackcurrant')"><i class="fas fa-cart-plus"></i> Order</button>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="images/sprit.webp" alt="Sprite soda">
+      <h3>Sprite</h3><p>Crisp lemon-lime soft drink.</p>
+      <div class="price-tag">350ml — KSh 50</div><div class="price-tag">500ml — KSh 80</div><div class="price-tag">1L — KSh 120</div><div class="price-tag">2L — KSh 200</div>
+      <button class="card-btn" onclick="orderProduct('Sprite')"><i class="fas fa-cart-plus"></i> Order</button>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="images/stoney.webp" alt="Stoney Tangawizi soda">
+      <h3>Stoney Tangawizi</h3><p>Ginger-flavoured Kenyan favourite.</p>
+      <div class="price-tag">350ml — KSh 50</div><div class="price-tag">500ml — KSh 80</div>
+      <button class="card-btn" onclick="orderProduct('Stoney Tangawizi')"><i class="fas fa-cart-plus"></i> Order</button>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="images/peps.webp" alt="Pepsi soda">
+      <h3>Pepsi</h3><p>Refreshing cola soft drink.</p>
+      <div class="price-tag">330ml — KSh 50</div><div class="price-tag">500ml — KSh 80</div><div class="price-tag">2L — KSh 190</div>
+      <button class="card-btn" onclick="orderProduct('Pepsi')"><i class="fas fa-cart-plus"></i> Order</button>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="images/mountain.webp" alt="Mountain Dew soda">
+      <h3>Mountain Dew</h3><p>Bold citrus-flavoured soft drink.</p>
+      <div class="price-tag">330ml — KSh 50</div><div class="price-tag">500ml — KSh 80</div><div class="price-tag">2L — KSh 190</div>
+      <button class="card-btn" onclick="orderProduct('Mountain Dew')"><i class="fas fa-cart-plus"></i> Order</button>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="images/water .jpg" alt="Bottled drinking water">
+      <h3>Drinking Water</h3><p>Bottled water for home, school and travel.</p>
+      <div class="price-tag">500ml — KSh 30</div><div class="price-tag">1L — KSh 60</div><div class="price-tag">5L — KSh 180</div><div class="price-tag">10L — KSh 300</div>
+      <button class="card-btn" onclick="orderProduct('Drinking Water')"><i class="fas fa-cart-plus"></i> Order</button>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="chips">Fresh Chips</h2>
+  <div class="products-grid">
+    <div class="product-card"><img class="product-img" src="images/chips1.webp" alt="Small portion of chips">
+      <h3>Small Chips</h3><p>Freshly fried single serving.</p><div class="price-tag">KSh 100</div>
+      <button class="card-btn" onclick="orderProduct('Small Chips - KSh 100')"><i class="fas fa-cart-plus"></i> Order</button></div>
+    <div class="product-card"><img class="product-img" src="images/chips2.webp" alt="Medium portion of chips">
+      <h3>Medium Chips</h3><p>A generous portion for one or sharing.</p><div class="price-tag">KSh 150</div>
+      <button class="card-btn" onclick="orderProduct('Medium Chips - KSh 150')"><i class="fas fa-cart-plus"></i> Order</button></div>
+    <div class="product-card"><img class="product-img" src="images/chips3.webp" alt="Large portion of chips">
+      <h3>Large Chips</h3><p>A larger serving for a bigger appetite.</p><div class="price-tag">KSh 200</div>
+      <button class="card-btn" onclick="orderProduct('Large Chips - KSh 200')"><i class="fas fa-cart-plus"></i> Order</button></div>
+  </div>
+
+  <!-- LPG Gas Refill -->
+  <section class="gas-section" id="gas">
+    <div class="gas-container">
+      <div class="gas-image"><img src="images/gass display.jpg" alt="LPG gas cylinders"></div>
+      <div class="gas-text">
+        <h2><i class="fas fa-fire"></i> LPG Gas Refilling</h2>
+        <p>Ask us about available brands and safe cylinder refills. These are guide prices; supplier, brand and location may affect the final price.</p>
+        <div class="gas-features">
+          <span><i class="fas fa-check-circle"></i> 3kg refill — KSh 810</span>
+          <span><i class="fas fa-check-circle"></i> 6kg refill — KSh 1,510</span>
+          <span><i class="fas fa-check-circle"></i> 13kg refill — KSh 3,400</span>
+          <span><i class="fas fa-check-circle"></i> 22.5kg refill — KSh 6,075</span>
+          <span><i class="fas fa-check-circle"></i> 50kg refill — KSh 12,000</span>
+          <span><i class="fas fa-truck-fast"></i> Ask about delivery</span>
+        </div>
+        <p style="font-size:.95rem;">Cylinder purchase or exchange is charged separately. Confirm the brand and final price before ordering.</p>
+        <button class="gas-btn" onclick="orderProduct('LPG gas refill - please confirm cylinder size and brand')"><i class="fas fa-fire-flame-curved"></i> Enquire About Gas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <h2 class="section-title">Crunch, Fizz & Flame Gallery</h2>
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="images/soda.jpg" alt="Soda bottles">
+    </div>
+    <div class="gallery-item">
+      <img src="images/mixture.webp" alt="Chips in bowl">
+    </div>
+    <div class="gallery-item">
+      <img src="images/eating.webp" alt="Water bottle">
+    </div>
+    <div class="gallery-item">
+      <img src="images/frige.webp" alt="Party snacks and soda">
+    </div>
+    <div class="gallery-item">
+      <img src="images/on fire.jpg" alt="Chips and dip">
+    </div>
+    <div class="gallery-item">
+      <img src="images/water out.jpg" alt="Colorful sodas">
+    </div>
+    <!-- Extra gas-related image in gallery -->
+    <div class="gallery-item">
+      <img src="images/chips4.webp" alt="Gas cylinder delivery">
+    </div>
+    <div class="gallery-item">
+      <img src="images/chips on plate.jpg" alt="Chips and soda party">
+    </div>
+  </div>
+
+  <!-- About / Trust -->
+  <div class="about-section">
+    <div class="about-text">
+      <h2><i class="fas fa-flag-kenya"></i> Proudly Kenyan</h2>
+      <p><i class="fas fa-check-circle"></i> We source quality products and offer fair prices for every household. From soft drinks to essential gas refills.</p>
+      <p><i class="fas fa-store"></i> Friendly service, fair prices and everyday essentials for the local community.</p>
+      <p><i class="fas fa-shield-alt"></i> LPG refills are supplied through the appropriate authorised supply chain. Always check cylinder seals and safety.</p>
+    </div>
+    <div class="about-img">
+      <img src="images/chips2.webp"  alt="Happy Kenyan friends sharing snacks and soda">
+    </div>
+  </div>
+
+  <!-- Footer with WhatsApp float -->
+  <footer class="footer" id="contact">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fas fa-bottle-water"></i> Eugene's Fizz & Crisp
+      </div>
+      <p>© 2026 Eugene's Fizz & Crisp. All rights reserved. <br>Kenya · Owned by Eugene · Contact details to be added</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="#contact" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+  </a>
+  <script>
+    function orderProduct(product) {
+      alert("Thank you for your interest in " + product + ". Please contact Eugene to confirm availability and the current price.");
+    }
+  </script>
+</body>
+</html>
